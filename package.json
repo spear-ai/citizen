@@ -36,11 +36,11 @@
     "shellcheck:check": "shellcheck .cursor/**/*.sh packages/**/*.sh",
     "shellcheck:fix": "shellcheck --format diff .cursor/**/*.sh packages/**/*.sh | git apply --allow-empty",
     "update": "pnpm update --interactive --latest --recursive",
-    "version": "changeset version && pnpm --recursive run sync-version"
+    "version": "changeset version && pnpm --recursive run sync-version && pnpm run oxfmt:check"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "1.0.1",
-    "@changesets/cli": "3.0.3",
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.2.0",
     "@commitlint/cli": "21.2.3",
     "@commitlint/types": "21.2.3",
     "@manypkg/get-packages": "3.1.0",

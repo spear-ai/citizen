@@ -13,12 +13,16 @@ env:
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
 jobs:
   checks:
+    if: github.head_ref != 'changeset-release/main' || github.event.pull_request.head.repo.full_name != github.repository
     name: Build and check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,3 +50,8 @@ jobs:
         run: pnpm turbo run build
       - name: Check
         run: pnpm run check
+      - if: hashFiles('.changeset/*.md') != ''
+        name: Check pending changesets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm run version
